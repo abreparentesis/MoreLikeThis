@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exa Similar</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Similar</h1>
+      </div>
+      <button id="open-options" class="icon-btn" title="Ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
+    </header>
+
+    <!-- Estado: sin API key -->
+    <section id="view-no-key" class="view hidden">
+      <div class="empty-card">
+        <div class="empty-glyph" aria-hidden="true"></div>
+        <h2>Configura tu API key</h2>
+        <p>Pega tu clave de Exa para empezar. Se guarda solo en este navegador y nunca sale hacia ningun sitio que no sea <code>api.exa.ai</code>.</p>
+        <button id="goto-options" class="btn btn-primary">Abrir ajustes</button>
+      </div>
+    </section>
+
+    <!-- Estado principal -->
+    <section id="view-main" class="view hidden">
+      <div class="source" id="source">
+        <img id="source-favicon" class="source-favicon" alt="" />
+        <div class="source-meta">
+          <span id="source-title" class="source-title">Pestana activa</span>
+          <span id="source-domain" class="source-domain"></span>
+        </div>
+        <span id="source-category" class="badge" title="Categoria detectada"></span>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label class="field-label">Nivel de busqueda</label>
+          <div id="level" class="segmented" role="radiogroup" aria-label="Nivel de busqueda">
+            <button class="seg" data-level="1" role="radio" aria-checked="false" title="/search type=fast. Lo mas barato y rapido.">Rapida</button>
+            <button class="seg" data-level="2" role="radio" aria-checked="false" title="/search type=auto + highlights (snippet relevante).">Contexto</button>
+            <button class="seg" data-level="3" role="radio" aria-checked="false" title="/search type=auto + texto + highlights.">Completa</button>
+            <button class="seg" data-level="4" role="radio" aria-checked="false" title="/search type=deep + resumen IA por resultado. Mas caro.">Profunda</button>
+            <button class="seg seg-deep" data-level="5" role="radio" aria-checked="false" title="Endpoint /research (agentico, asincrono). Mucho mas caro y lento.">Deep research</button>
+          </div>
+          <p id="level-hint" class="field-hint"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field field-results">
+            <label class="field-label" for="num-results">Resultados</label>
+            <input id="num-results" type="number" min="1" max="25" value="10" inputmode="numeric" />
+          </div>
+          <div class="field field-category">
+            <label class="field-label" for="category">Categoria</label>
+            <select id="category">
+              <option value="general">General</option>
+              <option value="research paper">Research paper</option>
+              <option value="github">GitHub</option>
+              <option value="company">Empresa</option>
+              <option value="news">Noticias</option>
+              <option value="personal site">Sitio personal</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle">
+          <input id="exclude-source" type="checkbox" checked />
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-label">Ocultar la pagina de origen <span class="toggle-sub">(y su repo)</span></span>
+        </label>
+      </div>
+
+      <div class="run-bar">
+        <button id="run" class="btn btn-primary btn-run">
+          <span class="run-label">Buscar alternativas</span>
+        </button>
+        <div class="cost" id="cost">
+          <span class="cost-est" id="cost-est" title="Coste estimado de esta ejecucion">~$0.000</span>
+          <span class="cost-real hidden" id="cost-real" title="Coste real devuelto por Exa">$0.000 real</span>
+        </div>
+      </div>
+
+      <p id="query-line" class="query-line hidden"></p>
+      <div id="results" class="results" aria-live="polite"></div>
+    </section>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

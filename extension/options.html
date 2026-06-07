@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exa Similar · Ajustes</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="head">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <h1>Exa Similar</h1>
+          <p class="sub">Ajustes de la extension</p>
+        </div>
+      </div>
+
+      <label class="label" for="api-key">API key de Exa</label>
+      <div class="key-row">
+        <input id="api-key" type="password" placeholder="exa_..." autocomplete="off" spellcheck="false" />
+        <button id="toggle-vis" class="ghost" type="button" title="Mostrar / ocultar">Ver</button>
+      </div>
+      <p class="hint">
+        Se guarda solo en este navegador (<code>chrome.storage.local</code>) y nunca se envia a ningun
+        sitio que no sea <code>api.exa.ai</code>. Consiguela en
+        <a href="https://dashboard.exa.ai/api-keys" target="_blank" rel="noreferrer">dashboard.exa.ai</a>.
+      </p>
+
+      <div class="actions">
+        <button id="save" class="btn btn-primary" type="button">Guardar</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+
+      <hr />
+      <p class="foot">
+        Cuenta free tier: 1.000 peticiones/mes. El panel muestra el coste estimado antes de cada
+        ejecucion y el coste real que devuelve Exa despues.
+      </p>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

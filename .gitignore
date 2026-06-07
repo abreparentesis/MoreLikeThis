@@ -1,0 +1,15 @@
+# Caches de tooling
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+
+# Settings locales de Claude Code (por maquina)
+.claude/settings.local.json
+
+# Feedback visual de instruckt (iserve)
+.instruckt/
+
+# OS / editor
+.DS_Store
+*.log

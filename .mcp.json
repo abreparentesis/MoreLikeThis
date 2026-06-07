@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "devplanner": {
+      "command": "bun",
+      "args": [
+        "/Users/abrep/ClaudeCode/DevPlanner/src/mcp-server.ts"
+      ],
+      "env": {
+        "DEVPLANNER_WORKSPACE": "/Users/abrep/ClaudeCode/.devplanner-workspace",
+        "DEVPLANNER_PROJECT": "morelikethis"
+      }
+    }
+  }
+}
